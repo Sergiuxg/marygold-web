@@ -1,7 +1,9 @@
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import Home from './pages/Home'
 import Login from './pages/Login'
+import Reviews from './pages/Reviews'
 
 import ProtectedRoute from './components/ProtectedRoute'
 import DashboardLayout from './layouts/DashboardLayout'
@@ -18,42 +20,45 @@ import MassageTherapeutic from './pages/MassageTherapeutic'
 import MassageAnticellulite from './pages/MassageAnticellulite'
 import MassageHoney from './pages/MassageHoney'
 import MassageCupping from './pages/MassageCupping'
-
+import ReviewsManagement from './pages/dashboard/ReviewsManagement'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+
         {/* Public */}
         <Route path="/" element={<Home />} />
+        <Route path="/recenzii" element={<Reviews />} />
 
         {/* Login */}
         <Route path="/login" element={<Login />} />
 
+        {/* Pagini servicii */}
         <Route
-  path="/masaj-clasic-chisinau"
-  element={<MassageClassic />}
-/>
+          path="/masaj-clasic-chisinau"
+          element={<MassageClassic />}
+        />
 
-<Route
-  path="/masaj-terapeutic-chisinau"
-  element={<MassageTherapeutic />}
-/>
+        <Route
+          path="/masaj-terapeutic-chisinau"
+          element={<MassageTherapeutic />}
+        />
 
-<Route
-  path="/masaj-anticelulitic-chisinau"
-  element={<MassageAnticellulite />}
-/>
+        <Route
+          path="/masaj-anticelulitic-chisinau"
+          element={<MassageAnticellulite />}
+        />
 
-<Route
-  path="/masaj-cu-miere-chisinau"
-  element={<MassageHoney />}
-/>
+        <Route
+          path="/masaj-cu-miere-chisinau"
+          element={<MassageHoney />}
+        />
 
-<Route
-  path="/masaj-cu-ventuze-chisinau"
-  element={<MassageCupping />}
-/>
+        <Route
+          path="/masaj-cu-ventuze-chisinau"
+          element={<MassageCupping />}
+        />
 
         {/* Admin */}
         <Route
@@ -64,6 +69,7 @@ function App() {
             </ProtectedRoute>
           }
         >
+          <Route path="reviews" element={<ReviewsManagement />} />
           <Route index element={<DashboardHome />} />
           <Route path="calendar" element={<Calendar />} />
           <Route path="services" element={<Services />} />
@@ -80,6 +86,7 @@ function App() {
             </ProtectedRoute>
           }
         >
+          <Route path="reviews" element={<ReviewsManagement />} />
           <Route index element={<DashboardHome />} />
           <Route path="calendar" element={<Calendar />} />
           <Route path="services" element={<Services />} />
@@ -87,6 +94,7 @@ function App() {
           <Route path="statistics" element={<Statistics />} />
           <Route path="revenue" element={<Revenue />} />
         </Route>
+
       </Routes>
     </BrowserRouter>
   )

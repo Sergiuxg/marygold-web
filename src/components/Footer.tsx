@@ -1,9 +1,19 @@
+
 import { FaInstagram, FaFacebookF } from 'react-icons/fa'
+import { Link, useLocation } from 'react-router-dom'
 
 function Footer() {
+  const location = useLocation()
+  const isHome = location.pathname === '/'
+
+  function sectionLink(section: string) {
+    return isHome ? `#${section}` : `/#${section}`
+  }
+
   return (
     <footer id="contact" className="footer">
       <div className="footerTop">
+
         <div className="footerBrand">
           <h2>MaryGold</h2>
           <span>by Ana Massage</span>
@@ -17,10 +27,23 @@ function Footer() {
         <div className="footerColumn">
           <h3>Navigare</h3>
 
-          <a href="#home">Acasă</a>
-          <a href="#services">Servicii de masaj</a>
-          <a href="#prices">Prețuri</a>
-          <a href="#booking">Programare online</a>
+          <Link to="/">Acasă</Link>
+
+          <a href={sectionLink('services')}>
+            Servicii de masaj
+          </a>
+
+          <a href={sectionLink('prices')}>
+            Prețuri
+          </a>
+
+          <Link to="/recenzii">
+            Recenzii clienți
+          </Link>
+
+          <a href={sectionLink('booking')}>
+            Programare online
+          </a>
         </div>
 
         <div className="footerColumn">

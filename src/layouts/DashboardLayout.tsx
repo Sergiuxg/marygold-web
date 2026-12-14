@@ -82,6 +82,10 @@ function DashboardLayout() {
             📊 Statistici
           </NavLink>
 
+          <NavLink to="reviews" onClick={closeMenu}>
+  ⭐ Recenzii
+</NavLink>
+
           {user.role === 'developer' && (
             <NavLink to="admins" onClick={closeMenu}>
               👥 Admini

@@ -1,0 +1,747 @@
+
+/* =========================================
+   MARYGOLD — PAGINA RECENZII
+========================================= */
+
+.reviewsPage {
+  --review-gold: #b58b46;
+  --review-gold-dark: #967035;
+  --review-brown: #49362c;
+  --review-muted: #89776a;
+  --review-cream: #faf6ef;
+  --review-border: #e9dfd1;
+
+  min-height: 100vh;
+  background: var(--review-cream);
+  color: var(--review-brown);
+}
+
+.reviewsPage * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.reviewsHero {
+  padding: 140px 24px 75px;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    #f8f0e3 0%,
+    #fffdf9 50%,
+    #f1e5d2 100%
+  );
+}
+
+.reviewsEyebrow {
+  display: inline-block;
+  color: var(--review-gold-dark);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.reviewsHero h1 {
+  margin: 22px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--review-brown);
+}
+
+.reviewsHero p {
+  max-width: 650px;
+  margin: 0 auto 32px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--review-muted);
+}
+
+.reviewsHero .primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  border-radius: 50px;
+  background: var(--review-gold);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.reviewsHero .primaryBtn:hover {
+  background: var(--review-gold-dark);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.reviewsContainer {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 55px 30px 90px;
+}
+
+/* =========================================
+   STATISTICI
+========================================= */
+
+.reviewsOverview {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 60px;
+
+  padding: 45px 60px;
+  margin-bottom: 65px;
+
+  background: #fff;
+  border: 1px solid var(--review-border);
+  border-radius: 24px;
+
+  box-shadow: 0 10px 40px rgba(73, 54, 44, 0.05);
+}
+
+.reviewsAverage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding-right: 40px;
+  border-right: 1px solid var(--review-border);
+}
+
+.reviewsAverage > span {
+  color: var(--review-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.reviewsAverage strong {
+  font-family: Georgia, serif;
+  font-size: 80px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.reviewsStars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--review-gold);
+  font-size: 16px;
+}
+
+.reviewsAverage .reviewsStars {
+  font-size: 24px;
+  gap: 7px;
+}
+
+.reviewsAverage p {
+  margin: 0;
+  color: var(--review-muted);
+  font-size: 14px;
+}
+
+/* Distribuția evaluărilor */
+
+.reviewsDistribution {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.reviewsDistributionRow {
+  display: grid;
+  grid-template-columns: 40px 1fr 30px;
+  align-items: center;
+  gap: 15px;
+}
+
+.reviewsDistributionRow > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--review-muted);
+}
+
+.reviewsDistributionRow > span:last-child {
+  justify-content: flex-end;
+}
+
+.reviewsDistributionRow svg {
+  color: var(--review-gold);
+}
+
+.reviewsProgress {
+  height: 9px;
+  overflow: hidden;
+  background: #f1e9dd;
+  border-radius: 20px;
+}
+
+.reviewsProgressFill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #d7b77d,
+    #b58b46
+  );
+  transition: width 0.5s ease;
+}
+
+/* =========================================
+   LAYOUT PRINCIPAL
+========================================= */
+
+.reviewsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 45px;
+}
+
+.reviewsSectionHeading {
+  margin-bottom: 30px;
+}
+
+.reviewsSectionHeading > span {
+  color: var(--review-gold-dark);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.reviewsSectionHeading h2 {
+  margin: 12px 0;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+}
+
+.reviewsSectionHeading p {
+  margin: 0;
+  color: var(--review-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   LISTA RECENZIILOR
+========================================= */
+
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reviewCard {
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--review-border);
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(73, 54, 44, 0.03);
+  transition: all 0.25s ease;
+}
+
+.reviewCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(73, 54, 44, 0.07);
+}
+
+.reviewCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.reviewAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  background: linear-gradient(
+    135deg,
+    #f3e6ce,
+    #e5c995
+  );
+
+  border-radius: 50%;
+  color: var(--review-gold-dark);
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.reviewAuthor {
+  flex: 1;
+  min-width: 0;
+}
+
+.reviewAuthor h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.reviewCardHeader time {
+  font-size: 12px;
+  color: var(--review-muted);
+}
+
+.reviewComment {
+  margin: 22px 0 0;
+  color: #6e5c50;
+  font-size: 15px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   FORMULARUL DE RECENZII
+========================================= */
+
+.reviewFormSection {
+  position: sticky;
+  top: 110px;
+  scroll-margin-top: 130px;
+}
+
+.reviewFormCard {
+  padding: 35px;
+  background: #fff;
+  border: 1px solid var(--review-border);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(73, 54, 44, 0.05);
+}
+
+.reviewFormCard h2 {
+  margin: 14px 0;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.reviewFormCard > p {
+  margin: 0 0 28px;
+  color: var(--review-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.reviewForm {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviewForm label {
+  margin-bottom: 10px;
+  color: var(--review-brown);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reviewForm input,
+.reviewForm textarea {
+  width: 100%;
+  padding: 15px 17px;
+
+  background: #fdfbf8;
+  border: 1px solid var(--review-border);
+  border-radius: 12px;
+  outline: none;
+
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--review-brown);
+
+  transition: all 0.2s ease;
+}
+
+.reviewForm input {
+  margin-bottom: 25px;
+}
+
+.reviewForm textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.reviewForm input::placeholder,
+.reviewForm textarea::placeholder {
+  color: #a99a8c;
+}
+
+.reviewForm input:focus,
+.reviewForm textarea:focus {
+  background: #fff;
+  border-color: var(--review-gold);
+  box-shadow: 0 0 0 3px rgba(181, 139, 70, 0.12);
+}
+
+/* =========================================
+   SELECTAREA STELELOR
+========================================= */
+
+.reviewRatingInput {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 22px 10px;
+  background: #faf6ef;
+  border-radius: 14px;
+}
+
+.reviewStarButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: #d1c2ad;
+  font-size: 32px;
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.reviewStarButton.active {
+  color: var(--review-gold);
+}
+
+.reviewStarButton:hover {
+  transform: scale(1.2);
+  color: var(--review-gold);
+}
+
+.reviewStarButton:active {
+  transform: scale(0.95);
+}
+
+.reviewStarButton:focus-visible {
+  outline: 2px solid var(--review-gold-dark);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.reviewRatingLabel {
+  margin: 12px 0 25px;
+  min-height: 20px;
+  text-align: center;
+  color: var(--review-gold-dark);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.reviewCharacterCount {
+  margin: 8px 0 20px;
+  text-align: right;
+  color: var(--review-muted);
+  font-size: 12px;
+}
+
+/* =========================================
+   BUTONUL DE PUBLICARE
+========================================= */
+
+.reviewSubmitButton {
+  width: 100%;
+  padding: 17px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #b58b46,
+    #a47b38
+  );
+
+  border: none;
+  border-radius: 12px;
+
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.reviewSubmitButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(181, 139, 70, 0.3);
+}
+
+.reviewSubmitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reviewSubmitButton:focus-visible {
+  outline: 2px solid var(--review-gold-dark);
+  outline-offset: 4px;
+}
+
+.reviewFormNote {
+  margin: 18px 0 0;
+  text-align: center;
+  color: var(--review-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   MESAJE DE SUCCES ȘI EROARE
+========================================= */
+
+.reviewSuccess,
+.reviewError {
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.reviewSuccess {
+  background: #edf7ef;
+  border: 1px solid #c9e4ce;
+  color: #387647;
+}
+
+.reviewError {
+  background: #fff0ef;
+  border: 1px solid #efceca;
+  color: #a33e36;
+}
+
+/* =========================================
+   STARE GOALĂ / ÎNCĂRCARE
+========================================= */
+
+.reviewsEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  padding: 50px 25px;
+  background: #fff;
+  border: 1px dashed var(--review-border);
+  border-radius: 20px;
+
+  text-align: center;
+  color: var(--review-muted);
+}
+
+.reviewsEmpty svg {
+  color: var(--review-gold);
+}
+
+.reviewsEmpty h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--review-brown);
+}
+
+.reviewsEmpty p {
+  max-width: 350px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE — TABLETĂ
+========================================= */
+
+@media (max-width: 1024px) {
+  .reviewsLayout {
+    gap: 25px;
+  }
+
+  .reviewsOverview {
+    padding: 35px;
+    gap: 35px;
+  }
+
+  .reviewFormCard {
+    padding: 25px;
+  }
+
+  .reviewRatingInput {
+    gap: 8px;
+  }
+
+  .reviewStarButton {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 850px) {
+  .reviewsLayout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .reviewFormSection {
+    position: static;
+    grid-row: 1;
+  }
+
+  .reviewFormCard {
+    padding: 35px;
+  }
+
+  .reviewRatingInput {
+    gap: 15px;
+  }
+
+  .reviewStarButton {
+    font-size: 34px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — TELEFON
+========================================= */
+
+@media (max-width: 600px) {
+  .reviewsHero {
+    padding: 110px 20px 50px;
+  }
+
+  .reviewsHero h1 {
+    font-size: 42px;
+  }
+
+  .reviewsHero p {
+    font-size: 15px;
+  }
+
+  .reviewsEyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .reviewsContainer {
+    padding: 25px 16px 50px;
+  }
+
+  .reviewsOverview {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 28px 22px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+  }
+
+  .reviewsAverage {
+    padding: 0 0 25px;
+    border-right: none;
+    border-bottom: 1px solid var(--review-border);
+  }
+
+  .reviewsAverage strong {
+    font-size: 65px;
+  }
+
+  .reviewsDistributionRow {
+    gap: 10px;
+  }
+
+  .reviewsLayout {
+    gap: 35px;
+  }
+
+  .reviewFormCard {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .reviewFormCard h2 {
+    font-size: 30px;
+  }
+
+  .reviewsSectionHeading h2 {
+    font-size: 29px;
+  }
+
+  .reviewRatingInput {
+    gap: 12px;
+    padding: 20px 8px;
+  }
+
+  .reviewStarButton {
+    font-size: 29px;
+  }
+
+  .reviewCard {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .reviewAvatar {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .reviewCardHeader {
+    gap: 10px;
+  }
+
+  .reviewCardHeader time {
+    width: 100%;
+    padding-left: 54px;
+    font-size: 11px;
+  }
+
+  .reviewComment {
+    font-size: 14px;
+    margin-top: 16px;
+  }
+
+  .reviewForm input,
+  .reviewForm textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviewsPage *,
+  .reviewsPage *::before,
+  .reviewsPage *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

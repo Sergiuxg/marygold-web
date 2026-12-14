@@ -1,0 +1,699 @@
+
+/* =========================================
+   MARYGOLD — ADMINISTRAREA RECENZIILOR
+========================================= */
+
+.reviewsManagement {
+  --rm-gold: #b58b46;
+  --rm-gold-dark: #967035;
+  --rm-brown: #49362c;
+  --rm-muted: #89776a;
+  --rm-border: #e9dfd1;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--rm-brown);
+}
+
+.reviewsManagement * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.rmPageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.rmPageHeader h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--rm-brown);
+}
+
+.rmPageHeader p {
+  margin: 0;
+  color: var(--rm-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.rmRefreshButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 18px;
+  background: #fff;
+  border: 1px solid var(--rm-border);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rm-brown);
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: all 0.2s ease;
+}
+
+.rmRefreshButton:hover:not(:disabled) {
+  border-color: var(--rm-gold);
+  color: var(--rm-gold-dark);
+}
+
+.rmRefreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rmSpinning {
+  animation: rmSpin 1s linear infinite;
+}
+
+@keyframes rmSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   CARDURI STATISTICI
+========================================= */
+
+.rmStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.rmStatCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--rm-border);
+  border-radius: 18px;
+
+  box-shadow: 0 4px 20px rgba(73, 54, 44, 0.04);
+  transition: all 0.2s ease;
+}
+
+.rmStatCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(73, 54, 44, 0.07);
+}
+
+.rmStatIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  font-size: 20px;
+}
+
+.rmIconGold {
+  background: #f6eddb;
+  color: #b58b46;
+}
+
+.rmIconGreen {
+  background: #e9f5ed;
+  color: #41865a;
+}
+
+.rmIconRed {
+  background: #fceceb;
+  color: #bd5b51;
+}
+
+.rmStatCard > span {
+  color: var(--rm-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rmStatCard strong {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--rm-brown);
+}
+
+.rmStatCard p {
+  margin: 0;
+  color: var(--rm-muted);
+  font-size: 12px;
+}
+
+/* =========================================
+   FILTRE ȘI CĂUTARE
+========================================= */
+
+.rmFilters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-bottom: 25px;
+  padding: 20px;
+
+  background: #fff;
+  border: 1px solid var(--rm-border);
+  border-radius: 16px;
+}
+
+.rmSearch {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+
+  min-width: 230px;
+  padding: 0 15px;
+
+  background: #faf8f4;
+  border: 1px solid var(--rm-border);
+  border-radius: 10px;
+}
+
+.rmSearch svg {
+  flex-shrink: 0;
+  color: var(--rm-muted);
+  font-size: 15px;
+}
+
+.rmSearch input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 0;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--rm-brown);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.rmSearch:focus-within {
+  border-color: var(--rm-gold);
+  box-shadow: 0 0 0 3px rgba(181, 139, 70, 0.1);
+}
+
+.rmFilters select {
+  padding: 13px 15px;
+
+  background: #faf8f4;
+  border: 1px solid var(--rm-border);
+  border-radius: 10px;
+  outline: none;
+
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--rm-brown);
+  cursor: pointer;
+}
+
+.rmFilters select:focus {
+  border-color: var(--rm-gold);
+}
+
+.rmResetButton {
+  padding: 13px 18px;
+
+  background: #f5efe5;
+  border: 1px solid var(--rm-border);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--rm-gold-dark);
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.rmResetButton:hover {
+  background: #eee2ce;
+}
+
+/* =========================================
+   TABELUL RECENZIILOR
+========================================= */
+
+.rmTableCard {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--rm-border);
+  border-radius: 18px;
+  overflow: hidden;
+
+  box-shadow: 0 4px 20px rgba(73, 54, 44, 0.04);
+}
+
+.rmTableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 24px;
+  border-bottom: 1px solid var(--rm-border);
+}
+
+.rmTableHeader h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.rmTableHeader > span {
+  color: var(--rm-muted);
+  font-size: 12px;
+}
+
+.rmTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rmTable {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rmTable thead {
+  background: #faf7f2;
+}
+
+.rmTable th {
+  padding: 17px 20px;
+
+  color: var(--rm-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.rmTable td {
+  padding: 22px 20px;
+  border-bottom: 1px solid #f0e9df;
+  vertical-align: middle;
+}
+
+.rmTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rmTable tbody tr {
+  transition: background 0.2s ease;
+}
+
+.rmTable tbody tr:hover {
+  background: #fdfbf8;
+}
+
+/* =========================================
+   CLIENT
+========================================= */
+
+.rmClient {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 150px;
+}
+
+.rmAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  background: linear-gradient(
+    135deg,
+    #f3e6ce,
+    #e5c995
+  );
+
+  border-radius: 50%;
+  color: var(--rm-gold-dark);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.rmClient strong {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EVALUARE
+========================================= */
+
+.rmStars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  color: var(--rm-gold);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.rmRatingValue {
+  display: block;
+  margin-top: 7px;
+  color: var(--rm-muted);
+  font-size: 12px;
+}
+
+/* =========================================
+   COMENTARIU ȘI DATĂ
+========================================= */
+
+.rmComment {
+  min-width: 180px;
+  max-width: 380px;
+  margin: 0;
+
+  color: #6e5c50;
+  font-size: 13px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rmDate {
+  display: block;
+  min-width: 110px;
+
+  color: var(--rm-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   BUTON ȘTERGERE
+========================================= */
+
+.rmDeleteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 14px;
+
+  background: #fff0ef;
+  border: 1px solid #f2d4d0;
+  border-radius: 9px;
+
+  color: #b44d43;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: all 0.2s ease;
+}
+
+.rmDeleteButton:hover:not(:disabled) {
+  background: #b44d43;
+  border-color: #b44d43;
+  color: #fff;
+}
+
+.rmDeleteButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   MESAJE
+========================================= */
+
+.rmSuccess,
+.rmError {
+  padding: 16px 20px;
+  margin-bottom: 22px;
+
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.rmSuccess {
+  background: #edf7ef;
+  border: 1px solid #c9e4ce;
+  color: #387647;
+}
+
+.rmError {
+  background: #fff0ef;
+  border: 1px solid #efceca;
+  color: #a33e36;
+}
+
+/* =========================================
+   STARE GOALĂ
+========================================= */
+
+.rmEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  min-height: 250px;
+  padding: 45px 25px;
+
+  text-align: center;
+  color: var(--rm-muted);
+  font-size: 14px;
+}
+
+.rmEmpty svg {
+  color: var(--rm-gold);
+}
+
+.rmEmpty h3 {
+  margin: 0;
+  color: var(--rm-brown);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.rmEmpty p {
+  max-width: 380px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* =========================================
+   INFORMAȚII
+========================================= */
+
+.rmInformation {
+  margin-top: 25px;
+  padding: 18px 22px;
+
+  background: #faf4e8;
+  border: 1px solid #e8d8b9;
+  border-left: 4px solid var(--rm-gold);
+  border-radius: 10px;
+
+  color: #897044;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   ACCESIBILITATE
+========================================= */
+
+.reviewsManagement button:focus-visible,
+.reviewsManagement select:focus-visible {
+  outline: 2px solid var(--rm-gold-dark);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE — TABLETĂ
+========================================= */
+
+@media (max-width: 1200px) {
+  .rmStatsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .rmFilters {
+    gap: 10px;
+  }
+
+  .rmSearch {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .rmPageHeader {
+    align-items: flex-start;
+  }
+
+  .rmPageHeader h1 {
+    font-size: 25px;
+  }
+
+  .rmStatCard {
+    padding: 20px;
+  }
+
+  .rmStatCard strong {
+    font-size: 28px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — TELEFON
+========================================= */
+
+@media (max-width: 600px) {
+  .rmPageHeader {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .rmPageHeader h1 {
+    font-size: 24px;
+  }
+
+  .rmPageHeader p {
+    font-size: 13px;
+  }
+
+  .rmRefreshButton {
+    width: 100%;
+  }
+
+  .rmStatsGrid {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .rmStatCard {
+    padding: 16px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .rmStatIcon {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .rmStatCard > span {
+    font-size: 11px;
+  }
+
+  .rmStatCard strong {
+    font-size: 25px;
+  }
+
+  .rmStatCard p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .rmFilters {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  .rmSearch {
+    min-width: 0;
+    flex-basis: auto;
+  }
+
+  .rmSearch input,
+  .rmFilters select {
+    font-size: 16px;
+  }
+
+  .rmFilters select,
+  .rmResetButton {
+    width: 100%;
+  }
+
+  .rmTableHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+  }
+
+  .rmTableHeader h2 {
+    font-size: 16px;
+  }
+
+  .rmTable th,
+  .rmTable td {
+    padding: 16px;
+  }
+
+  .rmInformation {
+    padding: 15px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviewsManagement *,
+  .reviewsManagement *::before,
+  .reviewsManagement *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
